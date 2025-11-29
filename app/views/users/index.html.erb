@@ -1,0 +1,26 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Users" %>
+
+<h1>Users</h1>
+
+<div style="margin-bottom: 1rem;">
+  <%= form_with url: users_path, method: :get, local: true, data: { turbo: false } do |f| %>
+    <%= f.label :limit, "Items per page:" %>
+    <%= f.select :limit, options_for_select([10, 20, 50, 100], params[:limit]&.to_i || @pagy&.limit || 20), {}, { onchange: "this.form.submit()" } %>
+    <%= hidden_field_tag :page, 1 %>
+  <% end %>
+</div>
+
+<div id="users">
+  <% @users.each do |user| %>
+    <%= render user %>
+    <p>
+      <%= link_to "Show this user", user %>
+    </p>
+  <% end %>
+</div>
+
+<%== @pagy.series_nav if @pagy.pages > 1 %>
+
+<%= link_to "New user", new_user_path %>
